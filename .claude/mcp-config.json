@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["playwright", "mcp-server"],
+      "env": {
+        "PLAYWRIGHT_PROJECT_ROOT": "/Users/paxtonspessard/Desktop/Development/analoog-v2",
+        "PLAYWRIGHT_BASE_URL": "http://localhost:3000"
+      }
+    }
+  },
+  "visualFeedback": {
+    "enabled": true,
+    "outputDirectory": "visual-feedback",
+    "screenshotFormats": ["png"],
+    "reportFormat": "html",
+    "autoCapture": {
+      "onTestRun": true,
+      "onBuild": true,
+      "onError": true
+    }
+  },
+  "integration": {
+    "claudeCode": {
+      "enableVisualContext": true,
+      "screenshotContext": true,
+      "reportSummary": true
+    }
+  }
+}

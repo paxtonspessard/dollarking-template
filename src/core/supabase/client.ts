@@ -1,5 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import Config from 'react-native-config';
+import { config } from '../../../config/environments';
 import { logger } from '../logger/Logger';
 
 /**
@@ -7,6 +7,9 @@ import { logger } from '../logger/Logger';
  *
  * Provides a singleton Supabase client instance configured with
  * environment-specific credentials and custom options.
+ *
+ * Automatically switches between local and production Supabase
+ * based on NODE_ENV environment variable.
  */
 
 class SupabaseClientWrapper {
@@ -26,16 +29,17 @@ class SupabaseClientWrapper {
    * Create a new Supabase client instance
    */
   private static createClient(): SupabaseClient {
-    const supabaseUrl = Config.SUPABASE_URL || process.env.SUPABASE_URL;
-    const supabaseKey = Config.SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
+    const supabaseUrl = config.supabase.url;
+    const supabaseKey = config.supabase.anonKey;
 
     if (!supabaseUrl || !supabaseKey) {
-      const error = 'Supabase credentials are missing. Please check your .env file.';
+      const error = 'Supabase credentials are missing. Please check your environment configuration.';
       logger.error(error);
       throw new Error(error);
     }
 
     logger.info('Initializing Supabase client', {
+      environment: config.env,
       url: supabaseUrl,
       // Don't log the full key for security
       keyPrefix: supabaseKey.substring(0, 10) + '...',
